@@ -34,6 +34,15 @@ find_dependency(folly )
 find_dependency(fizz )
 find_dependency(wangle)
 find_dependency(thrift CONFIG)
+# The exported targets also link Threads::Threads, magic_enum::magic_enum,
+# GTest::gtest/GTest::gmock and NUMA::NUMA; FindNUMA.cmake is installed
+# next to this file.
+find_dependency(Threads)
+find_dependency(magic_enum CONFIG)
+list(PREPEND CMAKE_MODULE_PATH "${CACHELIB_CMAKE_DIR}")
+find_dependency(GTest)
+find_dependency(NUMA)
+list(POP_FRONT CMAKE_MODULE_PATH)
 
 if (@BUILD_WITH_DTO@)
   find_dependency(DTO 1.2 CONFIG)

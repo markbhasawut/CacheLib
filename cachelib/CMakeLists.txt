@@ -419,6 +419,7 @@ configure_package_config_file(
 )
 install(
   FILES ${CMAKE_CURRENT_BINARY_DIR}/cachelib-config.cmake
+        ${CACHELIB_HOME}/cmake/FindNUMA.cmake
   DESTINATION ${CMAKE_INSTALL_DIR}
 )
 
@@ -435,9 +436,13 @@ target_link_libraries(cachelib INTERFACE
      cachelib_allocator
      cachelib_interface
      )
+# Headers are included as "cachelib/<dir>/<file>.h", so consumers need the
+# parent of INCLUDE_INSTALL_DIR; keep INCLUDE_INSTALL_DIR for compatibility.
+get_filename_component(CACHELIB_INCLUDE_ROOT "${INCLUDE_INSTALL_DIR}" DIRECTORY)
 target_include_directories(
   cachelib
   INTERFACE
+    $<INSTALL_INTERFACE:${CACHELIB_INCLUDE_ROOT}>
     $<INSTALL_INTERFACE:${INCLUDE_INSTALL_DIR}>
     )
 target_compile_features(cachelib_common INTERFACE cxx_std_20)
